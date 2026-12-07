@@ -8,9 +8,11 @@
       "chimeric",
       "splice_artifact",
       "terminal_abnormal",
-      "cryptic_orf"
+      "spurious_orfs"
     ],
-    "sha256": "fe37cba2469999c1c6171a78b5be7de08cb7969e2698ff3221b4f7938040c743"
+    "sha256": "a33c90319aefd19aab725cafb9f9d2fb8f42c5ee16eb550384fefda15a4ca0e4",
+    "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+    "classifier_release": "consolidated_v2"
   },
   "localization_model": {
     "checkpoint": "models/prott5_error_localizer.pt",
@@ -35,26 +37,34 @@
     "prott5": {
       "checkpoint": "models/prott5.pt",
       "dimension": 1024,
-      "validation_threshold": 0.508676887,
-      "sha256": "3cd893379d65c5bb9d413f812192b899adb2618cc61ced7d2878fee95d7f8951"
+      "validation_threshold": 0.433803528547287,
+      "sha256": "b1d91236a6796f7ded98bbd7455eeafa15b458b25c668a2fe3177cad1517f38b",
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "classifier_release": "consolidated_v2"
     },
     "esm2_320": {
       "checkpoint": "models/esm2_320.pt",
       "dimension": 320,
-      "validation_threshold": 0.379136086,
-      "sha256": "fbadf42c9d3e75302b881eb8d3c9a18f95b0a498afe98920a40258bb5e580d2d"
+      "validation_threshold": 0.402890145778656,
+      "sha256": "f0ef11f9cdabe8c3c90f689e995558fa83bb2bf16b9f70de17998d38dd719e05",
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "classifier_release": "consolidated_v2"
     },
     "esm2_1280": {
       "checkpoint": "models/esm2_1280.pt",
       "dimension": 1280,
-      "validation_threshold": 0.388303876,
-      "sha256": "d035c31fdc5559ae3916cbea8ab3fc620a5915cdee799398c8c928095319a91c"
+      "validation_threshold": 0.4315013885498047,
+      "sha256": "ec6cdcca32d7f825a753f1c250bf58c6ec4d72ad29168b472dd99d8ddf9cff13",
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "classifier_release": "consolidated_v2"
     },
     "carp": {
       "checkpoint": "models/carp.pt",
       "dimension": 1280,
-      "validation_threshold": 0.408014596,
-      "sha256": "0cf612f3c1cceeb56b9e392e2a8a0994970a05d5f2031205339ad5bc96c4a511"
+      "validation_threshold": 0.5176180005073547,
+      "sha256": "f6fcf850733896b15a4eab64310102cca0dbe9c3f29ae22474a9982b0b629f64",
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "classifier_release": "consolidated_v2"
     }
   }
 }

@@ -1,0 +1,96 @@
+{
+  "release": "consolidated_v2",
+  "export_date": "2026-12-07",
+  "sources": {
+    "prott5": {
+      "source_checkpoint": "05_binary_models/consolidated_v2/models/prott5_mlp/model.pt",
+      "checkpoint_sha256": "b1d91236a6796f7ded98bbd7455eeafa15b458b25c668a2fe3177cad1517f38b",
+      "frozen_manifest_sha256": "24161528c2eb91115a9db7fab41fd519ea0723e5cb56e1c25ccf098ff82c4674",
+      "validation_report_sha256": "07f8797bae6b32aa88c37b2cf1369e7d664b6076c927c9cf90460d27f15b9951",
+      "seed": 20260904,
+      "selected_epoch_zero_based": 4,
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "validation_threshold": 0.433803528547287,
+      "class_order": [
+        "negative",
+        "positive"
+      ],
+      "previous_checkpoint_sha256": "3cd893379d65c5bb9d413f812192b899adb2618cc61ced7d2878fee95d7f8951"
+    },
+    "esm2_1280": {
+      "source_checkpoint": "05_binary_models/consolidated_v2/models/esm2_1280_mlp/model.pt",
+      "checkpoint_sha256": "ec6cdcca32d7f825a753f1c250bf58c6ec4d72ad29168b472dd99d8ddf9cff13",
+      "frozen_manifest_sha256": "7f2e9f555609d43a966240126aaf88c775b07e9209679a586e77767df1b7d001",
+      "validation_report_sha256": "6a74f6ff048ca93d577c5f5cf2394b5dd73ab64c3ee67779a429bcd3b0614fc2",
+      "seed": 20260904,
+      "selected_epoch_zero_based": 7,
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "validation_threshold": 0.4315013885498047,
+      "class_order": [
+        "negative",
+        "positive"
+      ],
+      "previous_checkpoint_sha256": "d035c31fdc5559ae3916cbea8ab3fc620a5915cdee799398c8c928095319a91c"
+    },
+    "esm2_320": {
+      "source_checkpoint": "05_binary_models/consolidated_v2/models/esm2_320_mlp/model.pt",
+      "checkpoint_sha256": "f0ef11f9cdabe8c3c90f689e995558fa83bb2bf16b9f70de17998d38dd719e05",
+      "frozen_manifest_sha256": "d43898c10200bc32f96764e82dca0b05c3778859da680b45508deedd23a4283c",
+      "validation_report_sha256": "5935c0e82a7c6bf67ae7afbc15bb6db275e0c817945577074c4fa028f68a9342",
+      "seed": 20260904,
+      "selected_epoch_zero_based": 18,
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "validation_threshold": 0.402890145778656,
+      "class_order": [
+        "negative",
+        "positive"
+      ],
+      "previous_checkpoint_sha256": "fbadf42c9d3e75302b881eb8d3c9a18f95b0a498afe98920a40258bb5e580d2d"
+    },
+    "carp": {
+      "source_checkpoint": "05_binary_models/consolidated_v2/models/carp_mlp/model.pt",
+      "checkpoint_sha256": "f6fcf850733896b15a4eab64310102cca0dbe9c3f29ae22474a9982b0b629f64",
+      "frozen_manifest_sha256": "8144e30c0bf233dfcd3fb9f6792d7332d63037b453c6178df33e754ad1db36cb",
+      "validation_report_sha256": "75f0b085989c7d9c840b1bc77ed73336366d0c39ca7b872aaaa3d70a9feced1e",
+      "seed": 20260904,
+      "selected_epoch_zero_based": 16,
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "validation_threshold": 0.5176180005073547,
+      "class_order": [
+        "negative",
+        "positive"
+      ],
+      "previous_checkpoint_sha256": "0cf612f3c1cceeb56b9e392e2a8a0994970a05d5f2031205339ad5bc96c4a511"
+    },
+    "diagnostic": {
+      "source_checkpoint": "06_diagnostic_models/consolidated_v2/prott5_four_class/model.pt",
+      "checkpoint_sha256": "a33c90319aefd19aab725cafb9f9d2fb8f42c5ee16eb550384fefda15a4ca0e4",
+      "frozen_manifest_sha256": "6a4ed770b57000b3c6b4c24eed8c97930590d9206aab53d872c6c12cc1c086d0",
+      "validation_report_sha256": "4167d8c62829201c54a2cfcdabdde2713e4e5119473bf2c1a411c613e80a1e89",
+      "seed": 20260925,
+      "selected_epoch_zero_based": 7,
+      "corpus_sha256": "b14e85ebc69e0b3a5f818c657fd135cba90f533fe850f8384d89841a6763bcd0",
+      "validation_threshold": null,
+      "class_order": [
+        "chimeric",
+        "splice_artifact",
+        "terminal_abnormal",
+        "spurious_orfs"
+      ],
+      "previous_checkpoint_sha256": "fe37cba2469999c1c6171a78b5be7de08cb7969e2698ff3221b4f7938040c743"
+    }
+  },
+  "negative_manifest_sha256": "3e5bfd3549c98acf6da078b5e25ca5ca098e189880680e46d4a9518a0c4f3c87",
+  "checkpoint_bytes_repacked": false,
+  "model_training_performed": false,
+  "localizer_updated": false,
+  "pooled_protocol": {
+    "prott5_window": 1000,
+    "esm2_window": 1022,
+    "carp_window": 1024,
+    "overlap": 0,
+    "pooling": "Residue-count-weighted mean excluding padding/special tokens",
+    "numerical_caveat": "Shared mathematical window/pooling contract; runtime/batch finite-precision differences are not bitwise equivalence"
+  },
+  "localizer_note": "Existing legacy localizer retained unchanged; not the corrected consolidated-v2 localizer. Its replacement is pending validation-only architecture selection."
+}

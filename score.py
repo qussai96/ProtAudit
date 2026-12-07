@@ -101,6 +101,25 @@ def diagnostic_mlp_class(torch, dimension, class_count):
     return DiagnosticMLP
 
 
+def validate_classifier_metadata(checkpoint, info, classes):
+    """Accept frozen legacy/v2 metadata; strict state loading checks all shapes."""
+    dimension = info["dimension"]
+    if checkpoint.get("dimension") != dimension:
+        raise ValueError("Frozen classifier dimension is incompatible")
+    if "layers" in checkpoint and checkpoint["layers"] != 3:
+        raise ValueError("Frozen classifier depth is incompatible")
+    hidden = [dimension // 2, dimension // 4, dimension // 6]
+    if "hidden" in checkpoint and list(checkpoint["hidden"]) != hidden:
+        raise ValueError("Frozen classifier hidden widths are incompatible")
+    if list(checkpoint.get("classes", classes)) != list(classes):
+        raise ValueError("Frozen classifier class order is incompatible")
+    outputs = 1 if classes == ["negative", "positive"] else len(classes)
+    if "outputs" in checkpoint and checkpoint["outputs"] != outputs:
+        raise ValueError("Frozen classifier output count is incompatible")
+    if info.get("corpus_sha256") and checkpoint.get("corpus_sha256") != info["corpus_sha256"]:
+        raise ValueError("Frozen classifier corpus identity is incompatible")
+
+
 def make_plot(scores, threshold, diagnostic_calls, diagnostic_classes, output):
     import matplotlib
 
@@ -158,6 +177,7 @@ def make_plot(scores, threshold, diagnostic_calls, diagnostic_classes, output):
             "splice_artifact": "splice artifact",
             "terminal_abnormal": "terminal abnormal",
             "cryptic_orf": "Spurious ORFs",
+            "spurious_orfs": "Spurious ORFs",
         }
         labels = tuple(label_map[name] for name in diagnostic_classes)
         colors = ("#4C78A8", "#D95862", "#F2AE3D", "#78A66A")
@@ -232,8 +252,7 @@ def main():
     if sha256(checkpoint_path) != info["sha256"]:
         raise ValueError(f"Frozen checkpoint checksum mismatch: {checkpoint_path}")
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-    if checkpoint.get("dimension") != info["dimension"] or checkpoint.get("layers") != 3:
-        raise ValueError("Frozen checkpoint metadata is incompatible")
+    validate_classifier_metadata(checkpoint, info, ["negative", "positive"])
     model = mlp_class(torch, info["dimension"])().eval()
     model.load_state_dict(checkpoint["model_state_dict"])
     predictions = []
@@ -264,12 +283,7 @@ def main():
             raise ValueError(f"Frozen diagnostic checkpoint checksum mismatch: {diagnostic_path}")
         diagnostic_state = torch.load(diagnostic_path, map_location="cpu", weights_only=False)
         diagnostic_classes = list(diagnostic_info["classes"])
-        expected_hidden = [info["dimension"] // 2, info["dimension"] // 4,
-                           info["dimension"] // 6]
-        if (diagnostic_state.get("dimension") != info["dimension"]
-                or list(diagnostic_state.get("hidden", [])) != expected_hidden
-                or list(diagnostic_state.get("classes", [])) != diagnostic_classes):
-            raise ValueError("Frozen diagnostic checkpoint metadata is incompatible")
+        validate_classifier_metadata(diagnostic_state, diagnostic_info, diagnostic_classes)
         diagnostic_model = diagnostic_mlp_class(torch, info["dimension"], len(diagnostic_classes))().eval()
         diagnostic_model.load_state_dict(diagnostic_state["model_state_dict"])
         chunks = []
@@ -369,7 +383,7 @@ def main():
                 if not is_positive:
                     row[5] = diagnostic_calls[negative_row]
                     row[6] = f"{diagnostic_confidences[negative_row]:.8f}"
-                    if diagnostic_calls[negative_row] == "cryptic_orf":
+                    if diagnostic_calls[negative_row] in ("cryptic_orf", "spurious_orfs"):
                         row[7] = "not_applicable_spurious_orf"
                     elif not summary.get("residue_embeddings_retained"):
                         row[7] = "unavailable_no_residue_embeddings"
